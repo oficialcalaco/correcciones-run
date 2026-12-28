@@ -1,0 +1,4 @@
+<!DOCTYPE html><body style="margin:0"><script src="/mp/app/gait.js"></script><script src="/mp/app/fig.js"></script><script>
+const q=new URLSearchParams(location.search),n=+q.get('n'),z=+q.get('z')||1,bg=q.get('bg')||'#b23f2b';
+const f=Fig.pose({t:12,n:[44,84,-8],f:[-26,16,-42],an:[-48,92],af:[30,95],up:.05}),b=Gait.body(f,1,100,[0,-.93]);
+document.body.innerHTML=`<svg width="${n}" height="${n}" viewBox="-160 -160 320 320" style="display:block;background:${bg}"><g ${bg==='none'?'':''} transform="scale(${z})"><g transform="translate(-4 -4) scale(1.12)"><path d="${b.far}" fill="#fff" opacity=".5"/><path d="${b.near}" fill="#fff"/></g></g></svg>`</script>

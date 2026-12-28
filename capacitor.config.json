@@ -1,0 +1,6 @@
+{
+  "appId": "run.correcciones.app",
+  "appName": "Correcciones Run",
+  "webDir": "www",
+  "ios": { "contentInset": "never", "backgroundColor": "#b23f2b" }
+}

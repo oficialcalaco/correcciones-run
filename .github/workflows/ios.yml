@@ -1,0 +1,17 @@
+# Compila la app de iPhone en un Mac de GitHub. El .ipa sale sin firmar: hay que firmarlo con tu Apple ID para instalarlo.
+name: iPhone
+on: [workflow_dispatch]
+permissions: { contents: read }
+jobs:
+  ipa:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: npm run ios
+      - run: xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+      - run: mkdir Payload && cp -R build/Build/Products/Release-iphoneos/App.app Payload/ && zip -qry Correcciones-Run.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with: { name: Correcciones-Run-iPhone, path: Correcciones-Run.ipa }

@@ -1,0 +1,22 @@
+{
+  "name": "correcciones-run",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "web": "node web/build.mjs",
+    "ios": "npm run web && npx cap sync ios",
+    "android": "npm run web && bash android/build.sh"
+  },
+  "dependencies": {
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/ios": "^9.2.1",
+    "@capacitor/preferences": "^9.0.3",
+    "@capacitor/share": "^9.0.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.7.2",
+    "@fontsource/barlow": "^6.0.1",
+    "@fontsource/barlow-condensed": "^6.0.1"
+  }
+}
