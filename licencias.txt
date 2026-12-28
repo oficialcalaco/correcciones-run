@@ -1,0 +1,2 @@
+Detección de postura: MediaPipe Pose, de Google (Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0).
+Tipografía: Barlow, de Jeremy Tribby (SIL Open Font License 1.1).
