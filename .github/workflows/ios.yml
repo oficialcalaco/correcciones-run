@@ -15,3 +15,19 @@ jobs:
       - run: mkdir Payload && cp -R build/Build/Products/Release-iphoneos/App.app Payload/ && zip -qry Correcciones-Run.ipa Payload
       - uses: actions/upload-artifact@v4
         with: { name: Correcciones-Run-iPhone, path: Correcciones-Run.ipa }
+  prueba: # abre la app en un simulador y deja una captura en el registro
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - run: npm ci && npm run ios
+      - run: xcodebuild -quiet -project ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+      - run: |
+          ID=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print([x['udid'] for k in sorted(d) if 'iOS' in k for x in d[k] if x['name'].startswith('iPhone')][-1])")
+          xcrun simctl boot "$ID"; xcrun simctl bootstatus "$ID" > /dev/null
+          APP=build/Build/Products/Debug-iphonesimulator/App.app
+          plutil -p "$APP/Info.plist" | grep -E 'Identifier|DisplayName|MinimumOS|UsageDesc'
+          xcrun simctl install "$ID" "$APP"; xcrun simctl launch "$ID" run.correcciones.app; sleep 40
+          xcrun simctl io "$ID" screenshot s.png; sips -Z 900 -s format jpeg -s formatOptions 55 s.png --out s.jpg > /dev/null
+          echo "CAPTURA $(base64 -i s.jpg | tr -d '\n') FIN"
