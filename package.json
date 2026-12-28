@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "web": "node web/build.mjs",
+    "pwa": "node web/pwa.mjs",
     "ios": "npm run web && npx cap sync ios",
     "android": "npm run web && bash android/build.sh"
   },
